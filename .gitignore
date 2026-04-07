@@ -1,0 +1,11 @@
+# Compiled object files
+*.o
+
+# Executables
+lxii
+cc
+
+# Test generated files
+tests/*.s
+tests/*.out
+tests/out_*

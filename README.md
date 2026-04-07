@@ -2,11 +2,27 @@
 
 **lxii** is a custom, lightweight C-to-Assembly compiler written entirely in C. It parses a subset of the C programming language and translates it into x86-64 assembly instructions (System V AMD64 ABI), which can then be compiled natively by `gcc` into executable programs.
 
-## Windows Compatibility Note
+## Windows Setup Guide
 
 The `lxii` compiler natively generates assembly following the **System V AMD64 Assembly Calling Convention** (which is standard on Linux and macOS). 
 **Is it compatible with Windows?** 
 Natively, **No**. Windows uses the Microsoft x64 calling convention which expects function arguments in different registers (`rcx`, `rdx`, `r8`, `r9`) instead of (`rdi`, `rsi`, `rdx`, `rcx`, `r8`, `r9`). However, you **can** compile and run the generated assembly on Windows using **WSL (Windows Subsystem for Linux)**, **Cygwin**, or **MinGW**, since those emulators conform to the System V environment.
+
+###  Setup using WSL
+1. Open PowerShell or Command Prompt as Administrator.
+2. Run the following command to install WSL and the default Ubuntu distribution:
+   ```bash
+   wsl --install
+   ```
+3. Restart your computer if prompted, and launch Ubuntu from the Start menu.
+4. Install the required build tools by running:
+   ```bash
+   sudo apt update
+   sudo apt install build-essential make
+   ```
+5. Clone the repository and run `make` to build the compiler within the WSL environment.
+
+
 
 ---
 
